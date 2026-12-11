@@ -1,0 +1,14 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# Netlify Database: provisioned automatically on deploy because
+# @netlify/database is in package.json. Schema + seed live in
+# netlify/database/migrations/ and are applied by the deploy.
+# Requires a credit-based Netlify team plan (free credit-based plan is fine).
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
