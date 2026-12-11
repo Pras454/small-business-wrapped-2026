@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Business Wrapped 2026 — Your year, on one receipt</title>
+<meta name="description" content="Turn your small business year into a shareable receipt and see how it stacks up against other independent shops. Anonymous percentiles powered by Netlify Database.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='18' y='8' width='64' height='84' rx='6' fill='%23fff7e6'/><path d='M30 32h40M30 48h40M30 64h24' stroke='%231d4d3b' stroke-width='7' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">▤</span> Small Business Wrapped <em>2026</em></a>
+  <div class="top-actions"><span class="live-pill" id="livePill"><i></i> Community ledger</span><a class="btn ghost small" href="#how">How it works</a></div>
+</header>
+
+<main>
+<section class="hero">
+  <p class="eyebrow">★ A year-in-review for the shops that kept the lights on</p>
+  <h1>Your whole year,<br><span>on one receipt.</span></h1>
+  <p class="lede">No dashboards. No spreadsheets. Type in the numbers you already know by heart and we’ll print your 2026 as a keepsake receipt — then show where your year sits among other independent businesses.</p>
+  <div class="hero-stats" id="heroStats" aria-live="polite">
+    <div><strong id="statShops">—</strong><span>shops in the ledger</span></div>
+    <div><strong id="statMedian">—</strong><span>median orders in 2026</span></div>
+    <div><strong id="statRepeat">—</strong><span>average repeat customers</span></div>
+    <div><strong id="statMonth">—</strong><span>most common best month</span></div>
+  </div>
+  <p class="db-note">Live figures above come from <b>Netlify Database</b> — every anonymous entry updates the community percentiles.</p>
+</section>
+
+<section class="studio" id="studio">
+  <form class="panel form-panel" id="wrappedForm" novalidate>
+    <div class="panel-head"><span class="step">01</span><div><h2>Tell us about your year</h2><p>Takes about a minute. Rough numbers are fine — this is a celebration, not an audit.</p></div></div>
+
+    <label>Business name <span class="hint">printed on your receipt only — never sent to us</span>
+      <input id="businessName" maxlength="42" placeholder="e.g. Warung Kopi Senja" autocomplete="organization">
+    </label>
+    <div class="grid2">
+      <label>What do you sell?
+        <select id="category">
+          <option value="food">Food &amp; drink</option><option value="retail">Retail &amp; gifts</option>
+          <option value="craft">Handmade &amp; craft</option><option value="services">Services</option>
+          <option value="beauty">Beauty &amp; wellness</option><option value="online">Online shop</option>
+          <option value="other">Something else</option>
+        </select>
+      </label>
+      <label>Best month of 2026
+        <select id="bestMonth"></select>
+      </label>
+    </div>
+    <div class="grid2">
+      <label>Orders this year <span class="req">*</span>
+        <input id="orders" type="number" min="1" max="1000000" inputmode="numeric" placeholder="e.g. 850" required>
+      </label>
+      <label>Customers served
+        <input id="customers" type="number" min="1" max="1000000" inputmode="numeric" placeholder="e.g. 620">
+      </label>
+    </div>
+    <div class="grid2">
+      <label>Repeat customers <span class="hint" id="repeatOut">35%</span>
+        <input id="repeatRate" type="range" min="0" max="100" value="35">
+      </label>
+      <label>Average rating <span class="hint" id="ratingOut">4.8 ★</span>
+        <input id="rating" type="range" min="30" max="50" value="48">
+      </label>
+    </div>
+    <label>Best-selling product or service <span class="hint">receipt only — never sent</span>
+      <input id="bestProduct" maxlength="48" placeholder="e.g. Iced palm-sugar coffee">
+    </label>
+    <label>One moment you’re proud of <span class="hint">receipt only — never sent</span>
+      <input id="milestone" maxlength="90" placeholder="e.g. Hired our first part-timer in June">
+    </label>
+    <label class="check"><input type="checkbox" id="consent" checked>
+      <span>Add my <b>anonymous numbers</b> (category, orders, customers, repeat %, rating, best month) to the community ledger so percentiles stay real. No name, no product, no contact details — ever.</span>
+    </label>
+    <p class="error" id="formError" role="alert"></p>
+    <button class="btn primary big" type="submit" id="printBtn">Print my 2026 receipt →</button>
+    <button class="btn ghost" type="button" id="sampleBtn">Just show me a sample</button>
+  </form>
+
+  <div class="preview-wrap">
+    <div class="receipt" id="receipt" aria-live="polite">
+      <div class="receipt-inner">
+        <p class="r-kicker">★ SMALL BUSINESS WRAPPED ★</p>
+        <h2 id="rName">Your Business</h2>
+        <p class="r-sub"><span id="rCategory">Food &amp; drink</span> · Est. effort: daily</p>
+        <div class="r-rule"></div>
+        <div class="r-lines">
+          <div><span>Orders fulfilled</span><b id="rOrders">—</b></div>
+          <div><span>Customers served</span><b id="rCustomers">—</b></div>
+          <div><span>Repeat customers</span><b id="rRepeat">35%</b></div>
+          <div><span>Average rating</span><b id="rRating">4.8 ★</b></div>
+          <div><span>Best month</span><b id="rMonth">December</b></div>
+          <div><span>Best seller</span><b id="rProduct">—</b></div>
+        </div>
+        <div class="r-rule dashed"></div>
+        <p class="r-archetype-label">YOUR 2026 ARCHETYPE</p>
+        <p class="r-archetype" id="rArchetype">The Steady Heartbeat</p>
+        <p class="r-archetype-note" id="rArchetypeNote">Print your receipt to reveal what kind of year you had.</p>
+        <p class="r-milestone" id="rMilestone"></p>
+        <div class="r-percentiles" id="rPercentiles" hidden>
+          <div class="r-rule dashed"></div>
+          <p class="r-archetype-label">VS. THE COMMUNITY LEDGER</p>
+          <div class="r-lines">
+            <div><span>Orders percentile</span><b id="rPctOrders">—</b></div>
+            <div><span>In your category</span><b id="rPctCategory">—</b></div>
+            <div><span>Loyalty percentile</span><b id="rPctRepeat">—</b></div>
+            <div><span>Shops compared</span><b id="rCompared">—</b></div>
+          </div>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+        <p class="r-foot">THANK YOU FOR KEEPING THE<br>NEIGHBORHOOD RUNNING · 2026</p>
+        <div class="stamp" id="stamp">PAID IN<br>PERSEVERANCE</div>
+      </div>
+    </div>
+    <div class="preview-actions">
+      <button class="btn primary" id="downloadBtn" type="button">⬇ Download PNG</button>
+      <button class="btn ghost" id="shareBtn" type="button">Share</button>
+      <button class="btn ghost" id="copyBtn" type="button">Copy caption</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2>How the ledger works</h2>
+  <div class="cards">
+    <article><span>🧾</span><h3>1 · You print</h3><p>Your name, best seller and proud moment live only in your browser and on your downloaded receipt.</p></article>
+    <article><span>🗄️</span><h3>2 · Numbers join the ledger</h3><p>With your tick, six anonymous numbers are stored in <b>Netlify Database</b> (managed Postgres). That database is the heart of this app — no ledger, no percentiles.</p></article>
+    <article><span>📊</span><h3>3 · Everyone gets context</h3><p>Percentiles, medians and the live stats at the top are computed in SQL from every entry, so each new shop makes the next receipt smarter.</p></article>
+  </div>
+  <p class="privacy"><b>Privacy, plainly:</b> we never ask for an account, email or payment. Anonymous entries cannot be traced back to a business. Untick the box and your receipt still works — it just compares against the existing ledger without joining it.</p>
+</section>
+</main>
+<footer>Built for Netlify Unwrapped · Track 2 — Year in Review · Powered by Netlify Database · Free for every small business through Dec 31, 2026 and beyond.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
